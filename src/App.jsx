@@ -21,7 +21,7 @@ function Ficha({ nombre, edad, ciudad }) {
   /* Ejercicio 6 */
 }
 const productos = [
-  { id: 1, nombre: "Teclado mecánico", precio: 50 },
+  { id: 1, nombre: "Café solo", precio: 1.20 },
   { id: 2, nombre: "Ratón inalámbrico", precio: 25 },
   { id: 3, nombre: "Monitos 24 pulgádas", precio: 140 },
 ];
@@ -37,7 +37,7 @@ function Producto({ producto }) {
 
 function App() {
   return (
-    <div>
+    <>
       <h1>Hola, DWEC</h1>
       <Aviso />
       {/* Ejercicio 4*/}
@@ -51,11 +51,13 @@ function App() {
       <Ficha nombre="Amaia" eddad={23} ciudad="Bilbao" />
 
       <hr />
+      <div>
       <h1>Catálogo de productos</h1>
       {productos.map((item) => (
         <Producto key={item.id} producto={item} />
       ))}
-    </div>
+      </div>
+    </>
   );
 }
 

@@ -8,3 +8,9 @@ createRoot(document.getElementById('root')).render(
     <App />
   </StrictMode>,
 )
+
+// createRoot(document.getElementById("raiz")).render(
+//   <StrictMode>
+//     <App />
+//   </StrictMode>,
+// )
