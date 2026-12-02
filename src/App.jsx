@@ -1,6 +1,10 @@
 import { useState } from "react";
+import "./App.css";
 
-// Crear u reutilizar un segundo componente
+// =========================================================================
+// BLOQUE 1: COMPONENTES DE LA UD6 (Base del proyecto)
+// =========================================================================
+
 function Aviso() {
   return <p>Recuerda guardar el fichero</p>;
 }
@@ -19,127 +23,123 @@ function Ficha({ nombre, edad, ciudad }) {
   );
 }
 
-{
-  /* Ejercicio 6 */
-}
 const productos = [
   { id: 1, nombre: "Café solo", precio: 1.2 },
-  { id: 2, nombre: "Ratón inalámbrico", precio: 25 },
-  { id: 3, nombre: "Monitos 24 pulgádas", precio: 140 },
+  { id: 2, nombre: "Ratón inalambrico", precio: 25 },
+  { id: 3, nombre: "Monitor 24 pulgadas", precio: 140 },
 ];
 
 function Producto({ producto }) {
   return (
     <div>
       <h3>{producto.nombre}</h3>
-      <p>Precio {producto.precio} €</p>
+      <p>Precio: {producto.precio}</p>
     </div>
   );
 }
 
+// =========================================================================
+// BLOQUE 2: EJERCICIOS DE LA UD7
+// =========================================================================
+
+// EJERCICIO 1 Y 3 -> Contador y mensaje negativo
+
+function Contador() {
+  // Sintaxis useState: const [variable, funcionModificadora] = useState(valorInicial); 
+  const [numero, setNumero] = useState(0);
+
+  return (
+    <div>
+      <h2>Ejercicios 1 y 3</h2>
+      <p>Numero: {numero}</p>
+
+      {/* Sintaxix onClick: recibe una funcion flecha () => accion */}
+      <button onClick={() => setNumero(numero + 1)}>Sumar</button>
+      <button onClick={() => setNumero(numero - 1)}>Restar</button>
+
+      {/* Sintaxix condicional (&&): si la izquierda es true, pinta lo de la derecha */}
+      {numero < 0 && <p>Estás en negativo</p>}
+    </div>
+  );
+}
+
+// EJERCICIO 2 -> Mostrar y ocultar (basado en componentes click)
+function MostrarOcultar() {
+  // Empezará en false porque al cargar la página el parrafo debe estar oculto
+  const [visible, setVisible] = useState(false);
+
+  return (
+    <div>
+      <h2>Ejercicio 2 - Mostrar y coultar</h2>
+
+      {/* Operador ternario: condicion ? si es true : si es false*/}
+      {/* Al pulsar, !visible invierte el valor booleano actual */}
+      <button onClick={() => setVisible(!visible)}>
+        {visible ? "Ocultar" : "Mostrar"}
+      </button>
+
+      {/* Si visible es true, renderiza el párrafo */}
+      {/* Preguntar a eneko */}
+      {visible && <p>Texto oculto</p>}
+    </div>
+  );
+}
+
+// EJERCICIO 4 - Lista fija (basado en imprimir)
+function ListaFija() {
+  // Array normal de Js con cuatro nombres
+  const nombres = ["Jone", "Ane", "Arrate", "Amaia"];
+
+  return (
+    <div>
+      <h2>Ejercicio 4 - Lista fija</h2>
+      <ul>
+        {/* El atributo key es obligatorio en React para identificar cada elemento */}
+        {nombres.map((nombre) => (
+          <li key={nombre}>{nombre}</li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+// =========================================================================
+// BLOQUE 3: COMPONENTE PRINCIPAL APP
+// =========================================================================
+
 function App() {
   return (
     <>
-      <h1>Hola, DWEC</h1>
-      <Aviso />
-      {/* Ejercicio 4*/}
-      <Saludo nombre="Jone" />
-      <Saludo nombre="Ane" />
-      <Saludo nombre="Arrate" />
+      <div>
+        <h1>Hola, DWEC</h1>
 
-      {/* Ejercicio 5*/}
-      <Ficha nombre="Elena" edad={22} ciudad="Bilbao" />
-      <Ficha nombre="Jone" edad={32} ciudad="Bilbao" />
-      <Ficha nombre="Amaia" eddad={23} ciudad="Bilbao" />
+        <Aviso />
 
-      <hr />
+        <Saludo nombre="Jone" />
+
+        <Ficha nombre="Amaia" edad={23} ciudad="Balmaseda" />
+
+        <hr />
+      </div>
       <div>
         <h1>Catálogo de productos</h1>
         {productos.map((item) => (
           <Producto key={item.id} producto={item} />
         ))}
       </div>
+      <hr />
 
-      <Clic />
-      <Imprimir />
-      <Tareas />
+      <div>
+        <h1>Ejercicios UD 7 </h1>
+        <Contador />
+        <hr />
+        <MostrarOcultar />
+        <hr />
+        <ListaFija />
+        <hr />
+      </div>
     </>
   );
-}
-
-function Clic() {
-  const [visible, setVisible] = useState(true);
-  return (
-    <div>
-      {visible && <p>Solo si es true</p>}
-      {/* Solo se muestra si visible es true  */}
-      {visible ? <p>Se ve</p> : <p>Está oculto</p>}
-
-      <button onClick={() => setVisible(!visible)}>
-        {visible ? <p>Activar</p> : <p>Desactivar</p>}
-      </button>
-    </div>
-  );
-}
-
-function Imprimir() {
-  const frutas = ["Manzana", "Naranja", "Mandarina"];
-
-  return (
-    <div>
-      <ul>
-        {frutas.map((f) => (
-          <li key={f}>{f} </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
-
-function Tareas() {
-  const [tareas, setTareas] = useState([]);
-
-  return (
-    <>
-      <ul>
-        
-        {tareas.map((t) => (
-          <li key={t.id}>{t.texto}</li>
-        ))}
-  
-      </ul>
-
-      <button onClick={() => {
-        const nueva = { id: Date.now(), texto: "Nueva tarea " + Date.now() };
-        setTareas([...tareas, nueva]);
-      }}>Añadir tarea
-
-      </button>
-
-   
-    </>
-  );
-
-//   Explicacion linea a linea
-//   Definicion de constantes
-//  se abre el return que devolvera html 
-//  etiqueta para envolverlo todo (podría ser un div)
-//       abrimos lista
-//         hacemos un map para recorrernos las tareas
-//           y pintamos cada línea
-//         cerramos el área de pintar (el html viene rodeado por ( )
-//       cerramos el map
-//      cerramos la lista
-
-//       creamos el botón con el onClick y le ponemos llaves porque tiene multiples lineas
-//        creamos la nueva tarea (Date.now() nos da un numero que utilizamos para diferenciar unas tareas de otras)
-//         generamos un nuevo array de tareas y lo reasigna a Tareas
-//       cerramos el onClick y el botón.
-//     cerramos la etiqueta que envuelve todo
-// cerramos el return
-// cerramos la función
-
-
 }
 
 export default App;

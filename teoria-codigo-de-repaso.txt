@@ -143,3 +143,90 @@ function Tareas() {
 }
 
 export default App;
+
+Para la bateria de ejercicios de la unidad 7, los ejercicios 5 y seis me parecen 
+un poco compliicados, asi que de momento lo pego aqui :
+
+
+// EJERCICIO 5 Y 6 · Lista con formulario para añadir y botón para quitar (basado en Tareas)
+function ListaNombres() {
+  // Estado 1: guarda el array de nombres (empieza con los 4 nombres)
+  const [nombres, setNombres] = useState(["Jone", "Ane", "Arrate", "Elena"]);
+  // Estado 2: guarda el texto que el usuario va escribiendo en el input
+  const [nuevoNombre, setNuevoNombre] = useState("");
+
+  // Función que se ejecuta al enviar el formulario (enunciado Ej. 5)
+  function manejarEnvio(e) {
+    // e.preventDefault() evita que el navegador recargue la página al enviar el form
+    e.preventDefault();
+
+    // .trim() quita espacios delante y detrás. Si está vacío, salimos con return
+    if (nuevoNombre.trim() === "") {
+      return;
+    }
+
+    // Sintaxis spread [...array, nuevoElemento]: crea un array nuevo sin usar .push()
+    setNombres([...nombres, nuevoNombre.trim()]);
+
+    // Vaciamos el estado del input para que la caja de texto quede limpia
+    setNuevoNombre("");
+  }
+
+  // Función para borrar un elemento según su posición (enunciado Ej. 6)
+  function quitarNombre(posicionBorrar) {
+    // Sintaxis .filter(): devuelve un array nuevo con los elementos que cumplan la condición
+    // El primer parámetro (_) es el elemento (no lo usamos) y el segundo (index) es su posición
+    const listaActualizada = nombres.filter((_, index) => index !== posicionBorrar);
+    setNombres(listaActualizada);
+
+    return (
+    <div>
+      <h2>Ejercicio 5 y 6 · Añadir y quitar nombres</h2>
+
+      {/* onSubmit recibe el nombre de la función SIN paréntesis */}
+      <form onSubmit={manejarEnvio}>
+        {/* value conecta el input con el estado; onChange captura cada letra con e.target.value */}
+        <input
+          type="text"
+          value={nuevoNombre}
+          onChange={(e) => setNuevoNombre(e.target.value)}
+        />
+        <button type="submit">Añadir</button>
+      </form>
+
+      <ul>
+        {nombres.map((nombre, index) => (
+          <li key={index}>
+            {nombre}{" "}
+            {/* Pasamos una función flecha () => quitarNombre(index) para que no se ejecute sola al pintar */}
+            <button onClick={() => quitarNombre(index)}>Quitar</button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+  }
+
+  Desglose de la sintaxis clave que estás usando
+Declaración de estado (useState):
+
+JavaScript
+const [nombreVariable, setNombreVariable] = useState(valorInicial);
+Por qué se hace así: En React no puedes modificar una variable normal (numero = numero + 1) porque la pantalla no se entera del cambio. Al usar setNumero(...), React sabe que el dato cambió y vuelve a pintar ese componente automáticamente.
+
+Eventos con argumentos vs. sin argumentos:
+
+Sin argumentos (como en el formulario): onSubmit={manejarEnvio}. Se escribe sin paréntesis para decirle a React qué función debe ejecutar cuando ocurra el evento, no que la ejecute en ese mismo instante.
+
+Con argumentos (como el botón Quitar): onClick={() => quitarNombre(index)}. Como necesitas pasarle el index entre paréntesis, tienes que envolverlo en una función flecha () => para que espere al clic del usuario.
+
+Formularios controlados (value + onChange):
+
+El <input> tiene dos propiedades obligatorias cuando trabajas con estados: onChange={(e) => setNuevoNombre(e.target.value)} (que guarda lo que tecleas en la variable) y value={nuevoNombre} (que hace que el cuadro muestre lo que vale la variable, permitiendo vaciarlo con setNuevoNombre("")).
+
+Modificar arrays sin romper React (... y .filter):
+
+Añadir: [...nombres, nuevo] abre el array viejo, saca sus elementos dentro de unos corchetes nuevos y añade el último al final.
+
+Borrar: nombres.filter((_, index) => index !== posicionBorrar) crea un array nuevo copiando todos los elementos excepto aquel cuya posición coincida con la que has pulsado.
