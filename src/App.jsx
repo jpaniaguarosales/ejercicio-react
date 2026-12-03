@@ -45,7 +45,7 @@ function Producto({ producto }) {
 // EJERCICIO 1 Y 3 -> Contador y mensaje negativo
 
 function Contador() {
-  // Sintaxis useState: const [variable, funcionModificadora] = useState(valorInicial); 
+  // Sintaxis useState: const [variable, funcionModificadora] = useState(valorInicial);
   const [numero, setNumero] = useState(0);
 
   return (
@@ -103,6 +103,66 @@ function ListaFija() {
   );
 }
 
+// Ejercicios 5 y 6 - Añadir y quitar
+function ListaNombres() {
+  const [nombres, setNombres] = useState([
+    { id: 1, texto: "Jone" },
+    { id: 2, texto: "Arrate" },
+    { id: 3, texto: "Ane" },
+    { id: 4, texto: "Amaia" },
+  ]);
+
+  const [texto, setTexto] = useState("");
+
+  function anadirNombre(e) {
+    e.preventDefault();
+
+    if (texto.trim === "") {
+      return;
+    }
+
+    const nuevo = {
+      id: Date.now(),
+      texto: texto.trim(),
+    };
+
+    setNombres([...nombres, nuevo]);
+
+    setTexto("");
+  }
+
+  function quitarNombre(id) {
+    const listaNueva = nombres.filter((n) => n.id !== id);
+
+    setNombres(listaNueva);
+  }
+
+  return (
+    <div>
+      <h2>Ejercicios 5 y 6 - Añadir y quitar Nombres</h2>
+
+      <form onSubmit={anadirNombre}>
+        <input
+          type="text"
+          value={texto}
+          onChange={(e) => setTexto(e.target.value)}
+        />
+
+        <button type="submit">Añadir</button>
+      </form>
+
+      <ul>
+        {nombres.map((n) => (
+          <li key={n.id}>
+            {n.texto}
+            <button onClick={() => quitarNombre(n.id)}>Quitar</button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 // =========================================================================
 // BLOQUE 3: COMPONENTE PRINCIPAL APP
 // =========================================================================
@@ -136,6 +196,8 @@ function App() {
         <MostrarOcultar />
         <hr />
         <ListaFija />
+        <hr />
+        <ListaNombres />
         <hr />
       </div>
     </>
