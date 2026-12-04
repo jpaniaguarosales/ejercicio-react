@@ -117,7 +117,9 @@ function ListaNombres() {
   function anadirNombre(e) {
     e.preventDefault();
 
-    if (texto.trim === "") {
+
+    if (texto.trim() === "") {
+
       return;
     }
 
@@ -145,7 +147,9 @@ function ListaNombres() {
         <input
           type="text"
           value={texto}
+
           onChange={(e) => setTexto(e.target.value)}
+
         />
 
         <button type="submit">Añadir</button>

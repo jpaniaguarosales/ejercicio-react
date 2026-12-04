@@ -230,3 +230,19 @@ Modificar arrays sin romper React (... y .filter):
 Añadir: [...nombres, nuevo] abre el array viejo, saca sus elementos dentro de unos corchetes nuevos y añade el último al final.
 
 Borrar: nombres.filter((_, index) => index !== posicionBorrar) crea un array nuevo copiando todos los elementos excepto aquel cuya posición coincida con la que has pulsado.
+
+Para la funcion enviar por ejemplo
+
+const enviar = (e) => {
+  e.preventDefault();
+  if (nombre.trim() !== "") {
+    setLista([...lista, nombre.trim()]);
+  }
+
+  setNombre("");
+
+}
+
+despues en el el formulario onSubmit={enviar}
+
+mas o menos
