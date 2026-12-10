@@ -168,6 +168,96 @@ function ListaNombres() {
 }
 
 // =========================================================================
+// BATERIA DE EJERCICIOS UNIDAD  8
+// =========================================================================
+
+// Ejercicio 1 - Campo controlado
+
+function CampoControlado() {
+  const [texto, setTexto] = useState("");
+  return (
+    <div>
+      <h2>Ejercicio 1 Bateria de Ejercicios</h2>
+      <input value={texto} onChange={(e) => setTexto(e.target.value)} />
+      <p>{texto}</p>
+    </div>
+  )
+}
+
+// Ejercicio 2 - Enviar sin recargar
+function EnvioSinRecarga() {
+  const [texto, setTexto] = useState("");
+  const [textoE, setTextoE] = useState("");
+  return (
+    <>
+      <div>
+        <h2>Ejercicio 2 Bateria de Ejercicios</h2>
+        <form onSubmit={(e) => {
+          e.preventDefault();
+          if (texto.trim() !== "") {
+            setTextoE(texto);
+            setTexto("");
+          }
+
+        }}>
+          <input value={texto} onChange={(e) => setTexto(e.target.value)} />
+          <button type="submit">Enviar</button>
+        </form>
+        <p>Texto enviado: "{textoE}"</p>
+      </div>
+    </>
+  )
+
+}
+
+// Ejercicio 3 - Contador de caracteres
+function ContadorB() {
+  const [texto, setTexto] = useState("");
+  return (
+    <div>
+      <h2>Ejercicio 3 - Contador de caracteres</h2>
+      <textarea value={texto} onChange={(e) => setTexto(e.target.value)} />
+      <p>{texto.length}</p>
+    </div>
+  )
+}
+
+// Ejercicio 4 - Cargar al entrar
+function Posts() {
+  const [post, setPost] = useState([]);
+  const [cargando, setCargando] = useState(true);
+
+  useEffect(() => {
+    async function cargar() {
+      const res = await fetch(
+        "https://jsonplaceholder.typicode.com/posts?_limit=10"
+      );
+
+      setPost(await res.json());
+      setCargando(false);
+    }
+
+    cargar();
+  }, []);
+
+  if (cargando) return <p>Cargando...</p>;
+
+  return (
+    <div>
+      <h2>Lista del Json</h2>
+      <ul>
+        {post.map( (p) => (
+          <li key={p.id}>{p.title}</li>
+        )
+        )}
+      </ul>
+    </div>
+  )
+  
+}
+
+
+// =========================================================================
 // BLOQUE 3: COMPONENTE PRINCIPAL APP
 // =========================================================================
 
@@ -203,6 +293,15 @@ function App() {
         <hr />
         <ListaNombres />
         <hr />
+        <CampoControlado />
+        <hr />
+        <EnvioSinRecarga />
+        <hr />
+        <ContadorB />
+        <hr />
+        <Posts />
+        <hr />
+        
       </div>
     </>
   );
