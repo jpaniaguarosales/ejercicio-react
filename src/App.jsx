@@ -226,34 +226,58 @@ function ContadorB() {
 function Posts() {
   const [post, setPost] = useState([]);
   const [cargando, setCargando] = useState(true);
+  // Variable para el ejercicio 5: Error
+  const [error, setError] = useState(false);
+  // Para botones: 
+  const [pagina, setPagina] = useState(1); 
+  
 
   useEffect(() => {
     async function cargar() {
+      setCargando(true);
       const res = await fetch(
-        "https://jsonplaceholder.typicode.com/posts?_limit=10"
+        "https://jsonplaceholder.typicode.com/posts?_limit=10&_page="+pagina
       );
 
-      setPost(await res.json());
-      setCargando(false);
+      if (!res.ok) {
+        setError(true);
+        
+      } else {
+        setPost(await res.json());
+       
+      }
+
+       setCargando(false);
     }
 
     cargar();
-  }, []);
+  }, [pagina]);
 
+  // Para el ejercicio 5: Aviso si la respuesta falla 
   if (cargando) return <p>Cargando...</p>;
+  if (error) { // Aqui ya es error
+    return <p>Error del Servidor</p>;
+  }
+
 
   return (
     <div>
       <h2>Lista del Json</h2>
       <ul>
-        {post.map( (p) => (
+        {post.map((p) => (
           <li key={p.id}>{p.title}</li>
         )
         )}
       </ul>
+      <hr />
+      {pagina > 1 && <button onClick={() => setPagina(pagina - 1)}>Anterior</button>}
+      <span>&nbsp;{pagina}&nbsp;</span>
+
+      <button onClick={() => setPagina(pagina + 1)}>Siguiente</button>
+      
     </div>
   )
-  
+
 }
 
 
@@ -301,7 +325,7 @@ function App() {
         <hr />
         <Posts />
         <hr />
-        
+
       </div>
     </>
   );
